@@ -19,10 +19,11 @@ Expected SHA-256 of the raw file:
 | Upstream | Port | Reason |
 | --- | --- | --- |
 | Training instructions in program.md | Agent Skills metadata and a shared loop in SKILL.md | Discoverability across agents |
-| master, train.py, prepare.py, fixed training command | Agreed starting commit and project brief | Reuse the same procedure on other workloads |
+| master, train.py, prepare.py, fixed training command | Default to HEAD and infer missing settings from project evidence | Reuse the same procedure on other workloads |
 | val_bpb and GPU memory | Local metric name and direction, blank memory when unavailable | Preserve five TSV fields on CPU |
 | Reset rejected commits | Revert only the current trial on a dedicated clean branch | Keep discarded hashes inspectable and protect unrelated work |
-| Continuous execution | Honor explicit limits and host permissions | Support bounded sessions |
+| Confirm setup | Start safe local runs immediately unless approval is required | Allow a goal alone to define the experiment |
+| Continuous execution | If unspecified, one baseline and up to three candidates, ten minutes each | Bound unattended work |
 
 For ties the skill follows upstream's simplicity criterion. Timeouts are
 discarded. A failed baseline blocks comparison. The example evaluator and

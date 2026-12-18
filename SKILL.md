@@ -1,26 +1,31 @@
 ---
 name: autoresearch
-description: Run Karpathy-style autonomous experiments in a Git checkout using the project's program.md. Use when asked to iterate on editable code against a fixed evaluator, log trials in results.tsv, and retain improvements.
+description: Run Karpathy-style autonomous experiments in a Git checkout from a user goal or project program.md. Use when asked to iterate on editable code against a fixed evaluator, log trials in results.tsv, and retain improvements.
 ---
 
 # Autoresearch
 
-Read the project's `program.md` first. It defines the experiment. In
-[Karpathy's repository](https://github.com/karpathy/autoresearch), use its
-training protocol directly. In other projects, map the same loop to the
-files, command and metric in the local brief.
-
 ## Set up once
 
-1. Read the README, editable files and evaluator. Identify the fixed inputs,
-   dependencies, metric, direction, constraints, per-trial budget and timeout.
-   Resolve missing details with the user before changing code.
-2. Agree on a run tag, starting commit and stopping condition. Use a clean,
-   dedicated checkout. Check for existing logs, even ignored ones. Never
-   overwrite prior runs. Create a fresh branch `autoresearch/<tag>`.
-3. Check prerequisites and data. Keep the evaluator, dependencies, inputs
-   and budget fixed. Confirm setup with the user before running.
-4. Create untracked `results.tsv` with this tab-separated header. Replace
+1. Read `program.md` if present. Honor explicit limits and approval gates,
+   including those when running [Karpathy's original protocol](https://github.com/karpathy/autoresearch).
+   For analysis-only requests, leave the checkout unchanged.
+2. Infer missing settings from the goal, README, code, tests and benchmarks.
+   Inspect the actual command and its side effects. Choose the narrowest
+   editable scope, fixed inputs, evaluator, metric, direction and correctness
+   checks that cover the goal. Keep dependencies and evaluation fixed.
+   No brief is required. Do not create one unless requested.
+3. Default to HEAD, a unique date-based tag, and one baseline plus up to
+   three candidate attempts, ten minutes each, unless otherwise specified.
+   State the inferred settings briefly and start safe, isolated local runs
+   immediately. Do not ask for routine setup confirmation.
+4. If a material ambiguity prevents valid measurement or a necessary action
+   needs authorization, ask only about that blocker. Prefer local fixtures.
+   Never infer permission for destructive, paid or production actions.
+5. Use a clean dedicated checkout on a fresh `autoresearch/<tag>` branch.
+   Preserve unrelated edits and existing logs, including ignored files.
+   Verify prerequisites and data before measuring.
+6. Create untracked `results.tsv` with this tab-separated header. Replace
    `val_bpb` with the local metric name when appropriate.
 
 ```tsv
@@ -54,7 +59,7 @@ description `baseline`. Stop if the baseline fails.
    to it on the run branch and tracked files are clean. Stop on unexpected
    changes or conflicts. Verify the prior tree is restored before continuing.
 6. Keep both logs out of Git. Use the history to choose the next idea.
-   Continue without asking between trials until interrupted, the agreed
+   Continue without asking between trials until interrupted, the run
    limit is reached, or a blocker prevents valid measurements.
 
 Respect host permissions throughout. Leave results on the experiment branch.
